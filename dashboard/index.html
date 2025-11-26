@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Device Stress Test Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-modern">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </svg>
+      </div>
+      <div class="header-info">
+        <h1>Device Stress Test Dashboard</h1>
+        <div class="device-meta">
+          <span class="status-badge" id="statusBadge">
+            <span class="status-dot"></span>
+            <span id="statusText">Loading...</span>
+          </span>
+          <span class="device-info" id="deviceInfo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+              <line x1="12" y1="18" x2="12.01" y2="18"/>
+            </svg>
+            <span id="deviceModel">--</span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="theme-switcher">
+        <button class="theme-btn active" data-theme="terminal" title="Terminal Theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
+          </svg>
+          Terminal
+        </button>
+        <button class="theme-btn" data-theme="modern" title="Modern Theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          Modern
+        </button>
+      </div>
+      <button class="live-btn" id="liveToggle">
+        <span class="live-dot"></span>
+        LIVE
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Health Score & Test Status Row -->
+    <div class="top-section">
+      <!-- Health Score Gauge -->
+      <div class="card health-card">
+        <div class="card-header">
+          <h2>Overall Health Score</h2>
+          <span class="runtime" id="runtimeDisplay">Runtime: --</span>
+        </div>
+        <div class="health-gauge-container">
+          <div class="health-gauge">
+            <svg viewBox="0 0 200 200" class="gauge-svg">
+              <circle cx="100" cy="100" r="80" class="gauge-bg"/>
+              <circle cx="100" cy="100" r="80" class="gauge-fill" id="gaugeCircle"/>
+            </svg>
+            <div class="gauge-value">
+              <span id="healthScore">--</span>
+              <span class="gauge-percent">%</span>
+            </div>
+          </div>
+          <div class="health-stats">
+            <div class="stat">
+              <span class="stat-value pass" id="testsPassed">-</span>
+              <span class="stat-label">Passed</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value fail" id="testsFailed">-</span>
+              <span class="stat-label">Failed</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="testsTotal">-</span>
+              <span class="stat-label">Total</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Test Status Grid -->
+      <div class="card tests-card">
+        <div class="card-header">
+          <h2>Test Status</h2>
+        </div>
+        <div class="test-grid" id="testGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="charts-section">
+      <!-- Memory Chart -->
+      <div class="card chart-card full-width">
+        <div class="card-header">
+          <div>
+            <h2>Memory Performance</h2>
+            <p class="card-subtitle">Real-time memory usage tracking</p>
+          </div>
+          <span class="metric-badge" id="peakMemory">Peak: --MB</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="memoryChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Battery & Temperature Chart -->
+      <div class="card chart-card">
+        <div class="card-header">
+          <div>
+            <h2>Battery & Temperature</h2>
+            <p class="card-subtitle">Drain rate and thermal monitoring</p>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="batteryChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Stability Chart -->
+      <div class="card chart-card">
+        <div class="card-header">
+          <div>
+            <h2>Stability Metrics</h2>
+            <p class="card-subtitle">Uptime and event tracking</p>
+          </div>
+          <span class="metric-badge warning" id="eventCount">0 events</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="stabilityChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Tables & Logs Row -->
+    <div class="data-section">
+      <!-- Metrics Table -->
+      <div class="card table-card">
+        <div class="card-header">
+          <h2>Real-Time Metrics</h2>
+          <span class="entry-count" id="metricsCount">-- entries</span>
+        </div>
+        <div class="table-container">
+          <table class="data-table" id="metricsTable">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Test</th>
+                <th>Metric</th>
+                <th>Value</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="metricsBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Log Viewer -->
+      <div class="card log-card">
+        <div class="card-header">
+          <h2>System Logs</h2>
+          <span class="entry-count" id="logsCount">-- entries</span>
+        </div>
+        <div class="log-container" id="logContainer">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="card recommendations-card">
+      <div class="card-header">
+        <h2>Recommendations</h2>
+      </div>
+      <div class="recommendations-list" id="recommendationsList">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Terminal Theme ASCII Art Map (hidden in modern) -->
+  <template id="terminalMapTemplate">
+    <pre class="ascii-map">
+           *MAINE
+      *WASH    *MINN       *VT  *NH
+        *                       *MASS
+      *OREGON  *MONTANA    *WI  *NY  *RI
+                                 *CONN
+         *IDAHO *WYO  *SD  *MICH     *PA  *NJ
+                           *IOWA      *   *MD
+    *NEVADA  *UTAH  *COLO  *IL  *IN  *OH  *WV  *VA
+                                             *
+       *CALIF    *ARIZ  *NM  *KS  *MO  *KY  *NC
+                                   *TN  *
+                    *TX        *ARK  *SC
+                      *            *AL  *GA
+                        *LA  *MS
+                                        *FLORIDA
+    </pre>
+  </template>
+
+  <footer class="footer">
+    <span class="footer-left" id="footerLeft">root@stress-test:~$</span>
+    <span class="footer-right" id="footerRight">Last updated: --</span>
+  </footer>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

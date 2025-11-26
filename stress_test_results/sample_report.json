@@ -1,0 +1,190 @@
+{
+  "device_model": "SM-X610",
+  "device_id": "R52X109JL6F",
+  "app_package": "com.lingraphica.app",
+  "start_time": "2025-11-26T02:08:00",
+  "end_time": "2025-11-26T10:08:00",
+  "duration_hours": 8.0,
+  "tests_run": 6,
+  "tests_passed": 5,
+  "tests_failed": 1,
+  "overall_status": "PARTIAL",
+  "overall_health_score": 83.3,
+  "test_results": [
+    {
+      "test_name": "Memory Leak Detection",
+      "status": "PASS",
+      "start_time": "2025-11-26T02:08:00",
+      "end_time": "2025-11-26T03:08:00",
+      "duration_seconds": 3600,
+      "metrics": {
+        "start_memory_mb": 598.6,
+        "end_memory_mb": 592.0,
+        "peak_memory_mb": 598.6,
+        "min_memory_mb": 485.2,
+        "avg_memory_mb": 542.3,
+        "growth_rate_mb_per_hour": -3.96,
+        "memory_variance": 1245.6,
+        "memory_trend": "stable",
+        "memory_samples": [
+          {"time_s": 0, "memory_mb": 598.6},
+          {"time_s": 180, "memory_mb": 585.2},
+          {"time_s": 360, "memory_mb": 572.1},
+          {"time_s": 540, "memory_mb": 548.9},
+          {"time_s": 720, "memory_mb": 532.4},
+          {"time_s": 900, "memory_mb": 518.7},
+          {"time_s": 1080, "memory_mb": 502.3},
+          {"time_s": 1260, "memory_mb": 489.6},
+          {"time_s": 1440, "memory_mb": 485.2},
+          {"time_s": 1620, "memory_mb": 492.8},
+          {"time_s": 1800, "memory_mb": 508.4},
+          {"time_s": 1980, "memory_mb": 525.1},
+          {"time_s": 2160, "memory_mb": 538.7},
+          {"time_s": 2340, "memory_mb": 552.3},
+          {"time_s": 2520, "memory_mb": 568.9},
+          {"time_s": 2700, "memory_mb": 578.4},
+          {"time_s": 2880, "memory_mb": 585.2},
+          {"time_s": 3060, "memory_mb": 590.1},
+          {"time_s": 3240, "memory_mb": 591.8},
+          {"time_s": 3420, "memory_mb": 592.0}
+        ]
+      },
+      "errors": [],
+      "warnings": [],
+      "summary": "Memory stable: 598.6MB -> 592.0MB, growth rate -3.96MB/hr"
+    },
+    {
+      "test_name": "Battery Drain Analysis",
+      "status": "PASS",
+      "start_time": "2025-11-26T03:08:30",
+      "end_time": "2025-11-26T05:08:30",
+      "duration_seconds": 7200,
+      "metrics": {
+        "start_level": 100,
+        "end_level": 76,
+        "drain_rate_percent_per_hour": 2.1,
+        "screen_on_drain_rate": 3.2,
+        "screen_off_drain_rate": 0.8,
+        "battery_samples": [
+          {"time_s": 0, "level": 100, "temperature_c": 28.5},
+          {"time_s": 180, "level": 99, "temperature_c": 29.2},
+          {"time_s": 360, "level": 98, "temperature_c": 30.1},
+          {"time_s": 540, "level": 97, "temperature_c": 31.4},
+          {"time_s": 720, "level": 96, "temperature_c": 32.8},
+          {"time_s": 900, "level": 95, "temperature_c": 33.5},
+          {"time_s": 1080, "level": 94, "temperature_c": 34.2},
+          {"time_s": 1260, "level": 92, "temperature_c": 35.1},
+          {"time_s": 1440, "level": 91, "temperature_c": 35.8},
+          {"time_s": 1620, "level": 90, "temperature_c": 36.2},
+          {"time_s": 1800, "level": 88, "temperature_c": 35.9},
+          {"time_s": 1980, "level": 87, "temperature_c": 35.4},
+          {"time_s": 2160, "level": 85, "temperature_c": 34.8},
+          {"time_s": 2340, "level": 84, "temperature_c": 34.1},
+          {"time_s": 2520, "level": 82, "temperature_c": 33.5},
+          {"time_s": 2700, "level": 81, "temperature_c": 32.8},
+          {"time_s": 2880, "level": 79, "temperature_c": 32.2},
+          {"time_s": 3060, "level": 78, "temperature_c": 31.5},
+          {"time_s": 3240, "level": 77, "temperature_c": 30.8},
+          {"time_s": 3420, "level": 76, "temperature_c": 30.2}
+        ]
+      },
+      "errors": [],
+      "warnings": [],
+      "summary": "Battery drain: 2.1%/hr (screen on: 3.2%/hr, screen off: 0.8%/hr)"
+    },
+    {
+      "test_name": "App Stability",
+      "status": "PASS",
+      "start_time": "2025-11-26T05:09:00",
+      "end_time": "2025-11-26T08:09:00",
+      "duration_seconds": 10800,
+      "metrics": {
+        "uptime_percent": 99.8,
+        "crashes": 0,
+        "anrs": 0,
+        "restarts": 0,
+        "activity_transitions": 1247,
+        "service_bindings": 89
+      },
+      "errors": [],
+      "warnings": [],
+      "summary": "99.8% uptime, 0 crashes, 0 ANRs over 3 hours"
+    },
+    {
+      "test_name": "Network Resilience",
+      "status": "PASS",
+      "start_time": "2025-11-26T08:09:30",
+      "end_time": "2025-11-26T08:39:30",
+      "duration_seconds": 1800,
+      "metrics": {
+        "interruptions_simulated": 50,
+        "interruptions_handled": 48,
+        "failed_recoveries": 2,
+        "avg_recovery_time_ms": 1150,
+        "max_recovery_time_ms": 3200,
+        "offline_mode_functional": true
+      },
+      "errors": [],
+      "warnings": ["2 network recovery attempts exceeded timeout threshold"],
+      "summary": "48/50 interruptions handled, avg recovery 1.15s"
+    },
+    {
+      "test_name": "UI Stress",
+      "status": "FAIL",
+      "start_time": "2025-11-26T08:40:00",
+      "end_time": "2025-11-26T09:25:00",
+      "duration_seconds": 2700,
+      "metrics": {
+        "actions_performed": 18234,
+        "actions_per_minute": 405,
+        "avg_response_time_ms": 145,
+        "max_response_time_ms": 2850,
+        "ui_hangs": 3,
+        "dropped_frames_percent": 4.2
+      },
+      "errors": ["UI hang detected at 22:15 - 2.8s unresponsive", "Frame drop spike at 38:42"],
+      "warnings": ["Response time exceeded 200ms threshold 47 times"],
+      "summary": "FAILED: 3 UI hangs detected, avg response 145ms (threshold: 100ms)"
+    },
+    {
+      "test_name": "Thermal Stress",
+      "status": "PASS",
+      "start_time": "2025-11-26T09:25:30",
+      "end_time": "2025-11-26T10:07:30",
+      "duration_seconds": 2520,
+      "metrics": {
+        "peak_temperature_c": 38.4,
+        "avg_temperature_c": 34.6,
+        "min_temperature_c": 29.2,
+        "throttle_events": 0,
+        "thermal_warnings": 1,
+        "temperature_samples": [
+          {"time_s": 0, "temperature_c": 29.2},
+          {"time_s": 180, "temperature_c": 31.5},
+          {"time_s": 360, "temperature_c": 33.8},
+          {"time_s": 540, "temperature_c": 35.2},
+          {"time_s": 720, "temperature_c": 36.4},
+          {"time_s": 900, "temperature_c": 37.1},
+          {"time_s": 1080, "temperature_c": 37.8},
+          {"time_s": 1260, "temperature_c": 38.2},
+          {"time_s": 1440, "temperature_c": 38.4},
+          {"time_s": 1620, "temperature_c": 38.1},
+          {"time_s": 1800, "temperature_c": 37.5},
+          {"time_s": 1980, "temperature_c": 36.8},
+          {"time_s": 2160, "temperature_c": 35.9},
+          {"time_s": 2340, "temperature_c": 34.8},
+          {"time_s": 2520, "temperature_c": 33.6}
+        ]
+      },
+      "errors": [],
+      "warnings": ["Temperature approached warning threshold at 38.4C"],
+      "summary": "Peak temp 38.4C (threshold: 40C), no throttling events"
+    }
+  ],
+  "recommendations": [
+    "[UI] Optimize UI performance - reduce main thread work, add debouncing for rapid inputs",
+    "[OK] Memory performance is excellent with stable usage patterns",
+    "[OK] Battery drain is within acceptable range for continuous use",
+    "[OK] App stability is excellent with no crashes detected"
+  ]
+}
